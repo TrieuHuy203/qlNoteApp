@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Thêm ghi chú";
+    Layout = null;
+}
+
+@model qlNoteApp.Models.Note
+
+<div style="max-width:500px;margin:40px auto;padding:32px;border:1px solid #ddd;border-radius:12px;background:#fff;">
+    <h2 style="text-align:center;margin-bottom:18px;">Thêm ghi chú mới</h2>
+    <form asp-action="CreateNote" method="post" style="margin-bottom:18px;">
+        <div style="margin-bottom:16px;">
+            <label for="Title" style="font-weight:500;">Tiêu đề</label><br />
+            <input asp-for="Title" style="width:100%;padding:7px;" />
+            <span asp-validation-for="Title" style="font-size:13px;"></span>
+        </div>
+        <div style="margin-bottom:16px;">
+            <label for="Content" style="font-weight:500;">Nội dung</label><br />
+            <textarea asp-for="Content" rows="6" style="width:100%;padding:7px;"></textarea>
+            <span asp-validation-for="Content" style="font-size:13px;"></span>
+        </div>
+        <button type="submit" style="width:100%;padding:10px;font-size:16px;">Thêm ghi chú</button>
+    </form>
+    <div style="font-size:15px;color:#555;">
+        <ul>
+            <li>Nhập tiêu đề và nội dung cho ghi chú mới của bạn.</li>
+            <li>Nhấn "Thêm ghi chú" để lưu lại ghi chú vào danh sách.</li>
+            <li>Bạn có thể chỉnh sửa hoặc xóa ghi chú sau khi đã tạo.</li>
+            <li>Quay lại <a href="/User/Notes">danh sách ghi chú</a> để xem tất cả ghi chú của bạn.</li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout=null;
+}
+
+<div style="max-width:400px;margin:40px auto;padding:28px;border:1px solid #ddd;border-radius:10px;background:#fafbfc;">
+    <h1 style="text-align:center;margin-bottom:12px;color:#007bff;">QLNoteApp</h1>
+    <h2 style="text-align:center;margin-bottom:18px;">Đăng nhập</h2>
+    <form asp-action="Login" method="post">
+        <div style="margin-bottom:16px;">
+            <label for="username">Tên đăng nhập</label><br />
+            <input name="username" style="width:100%;padding:7px;" />
+        </div>
+        <div style="margin-bottom:16px;">
+            <label for="password">Mật khẩu</label><br />
+            <input name="password" type="password" style="width:100%;padding:7px;" />
+        </div>
+        <button type="submit" style="width:100%;padding:10px;font-size:16px;">Đăng nhập</button>
+    </form>
+    @if (ViewBag.Error != null)
+    {
+        <div style="color:red;text-align:center;margin-top:14px;">@ViewBag.Error</div>
+    }
+    <div style="margin-top:22px;text-align:center;">
+        <span>Chưa có tài khoản?</span>
+        <a href="/Account/Register">Đăng ký ngay</a>
+        <a asp-action="ForgotPassword">Quên mật khẩu?</a>
+    </div>
+</div>

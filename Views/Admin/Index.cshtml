@@ -1,0 +1,38 @@
+@{
+    ViewBag.Title = "Trang quản trị Admin";
+    Layout = null;
+}
+
+<div style="max-width:700px;margin:40px auto;padding:32px;border:1px solid #ddd;border-radius:14px;background:#fff;">
+    <h2 style="text-align:center;margin-bottom:18px;">Chào mừng bạn đến trang quản trị!</h2>
+    <p style="text-align:center;margin-bottom:24px;">
+        Đây là giao diện dành riêng cho admin.<br />
+        Bạn có thể quản lý người dùng, ghi chú, và các chức năng hệ thống tại đây.
+    </p>
+    <hr />
+    <div style="margin-bottom:24px;">
+        <h3>Chức năng quản trị</h3>
+        <ul style="font-size:16px;line-height:1.8;">
+            <li>Quản lý tài khoản người dùng (xem, sửa, xóa, cấp quyền)</li>
+            <li>Quản lý ghi chú của tất cả người dùng</li>
+            <li>Thống kê số lượng người dùng, ghi chú, hoạt động hệ thống</li>
+            <li>Thiết lập và cấu hình hệ thống</li>
+            <li>Kiểm tra lịch sử đăng nhập, hoạt động của người dùng</li>
+            <li>Khôi phục hoặc xóa vĩnh viễn ghi chú bị xóa</li>
+            <li>Gửi thông báo đến người dùng</li>
+        </ul>
+    </div>
+    <hr />
+    <div style="display:flex;justify-content:center;gap:24px;margin-bottom:24px;">
+        <a href="/Admin/ListUsers" style="padding:10px 22px;border-radius:5px;text-decoration:none;border:1px solid #bbb;">Quản lý người dùng</a>
+        <a href="/Admin/ListNotes" style="padding:10px 22px;border-radius:5px;text-decoration:none;border:1px solid #bbb;">Quản lý ghi chú</a>
+        <a href="/Admin/Statistics" style="padding:10px 22px;border-radius:5px;text-decoration:none;border:1px solid #bbb;">Thống kê hệ thống</a>
+        <a href="/Account/Logout" style="padding:10px 22px;border-radius:5px;text-decoration:none;border:1px solid #bbb;">Đăng xuất</a>
+    </div>
+    <div style="text-align:center;color:#888;">
+        <small>
+            Nếu cần hỗ trợ kỹ thuật, vui lòng liên hệ: support@qlnoteapp.com<br />
+            Mọi thao tác quản trị đều được ghi lại để đảm bảo an toàn hệ thống.
+        </small>
+    </div>
+</div>

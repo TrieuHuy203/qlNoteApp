@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Sửa ghi chú";
+    Layout = null;
+}
+
+@model qlNoteApp.Models.Note
+
+<div style="max-width:500px;margin:40px auto;padding:32px;border:1px solid #ddd;border-radius:12px;background:#fff;">
+    <h2 style="text-align:center;margin-bottom:18px;">Sửa ghi chú</h2>
+    <form asp-action="EditNote" method="post" style="margin-bottom:18px;">
+        <input type="hidden" asp-for="Id" />
+        <div style="margin-bottom:16px;">
+            <label for="Title" style="font-weight:500;">Tiêu đề</label><br />
+            <input asp-for="Title" style="width:100%;padding:7px;" />
+            <span asp-validation-for="Title" style="font-size:13px;"></span>
+        </div>
+        <div style="margin-bottom:16px;">
+            <label for="Content" style="font-weight:500;">Nội dung</label><br />
+            <textarea asp-for="Content" rows="6" style="width:100%;padding:7px;"></textarea>
+            <span asp-validation-for="Content" style="font-size:13px;"></span>
+        </div>
+        <button type="submit" style="width:100%;padding:10px;font-size:16px;">Lưu thay đổi</button>
+    </form>
+    <div style="font-size:15px;color:#555;">
+        <ul>
+            <li>Hãy chỉnh sửa tiêu đề và nội dung ghi chú theo ý muốn.</li>
+            <li>Nhấn "Lưu thay đổi" để cập nhật ghi chú của bạn.</li>
+            <li>Nếu muốn quay lại danh sách ghi chú, hãy sử dụng chức năng điều hướng của trình duyệt hoặc <a href="/User/Notes">bấm vào đây</a>.</li>
+        </ul>
+    </div>
+</div>

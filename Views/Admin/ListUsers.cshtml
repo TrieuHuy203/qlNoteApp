@@ -1,0 +1,87 @@
+@{
+    Layout = null;
+    ViewBag.Title = "Quản lý người dùng";
+}
+
+@model List<qlNoteApp.Models.UserNote>
+@if (TempData["Message"] != null)
+{
+    <div style="color:green;">@TempData["Message"]</div>
+}
+
+<h2>Danh sách tài khoản người dùng</h2>
+<form method="get" asp-action="SearchUsers" style="margin-bottom:16px;">
+    <input type="text" name="query" placeholder="Tìm kiếm theo tên hoặc email..." value="@Context.Request.Query["query"]" />
+    <button type="submit">Tìm kiếm</button>
+    <a asp-action="CreateUser" style="margin-left:16px;">+ Tạo tài khoản mới</a>
+</form>
+<table style="width:100%;border-spacing:0;">
+    <thead>
+        <tr>
+            <th style="text-align:left;padding:8px;">ID</th>
+            <th style="text-align:left;padding:8px;">Tên đăng nhập</th>
+            <th style="text-align:left;padding:8px;">Email</th>
+            <th style="text-align:left;padding:8px;">Quyền</th>
+            <th style="text-align:left;padding:8px;">Ngày tham gia</th>
+            <th style="text-align:left;padding:8px;">Trạng thái</th>
+            <th style="text-align:left;padding:8px;">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td style="padding:8px;">@user.Id</td>
+            <td style="padding:8px;">@user.Username</td>
+            <td style="padding:8px;">@user.Email</td>
+            <td style="padding:8px;">@user.Role</td>
+            <td style="padding:8px;">@user.JoinDate.ToString("dd/MM/yyyy")</td>
+            <td style="padding:8px;">
+                @if (user.IsActive)
+                {
+                    <span>Hoạt động</span>
+                }
+                else
+                {
+                    <span style="color:red;">Đã khóa</span>
+                }
+            </td>
+            <td style="padding:8px;">
+                <a asp-action="EditUser" asp-route-id="@user.Id">Sửa</a>
+                |
+             <form asp-action="DeleteUser" method="post" style="display:inline;" id="deleteForm-@user.Id">
+    <input type="hidden" name="id" value="@user.Id" />
+    <a href="javascript:void(0);" onclick="if(confirm('Bạn có chắc muốn xóa tài khoản này?')) document.getElementById('deleteForm-@user.Id').submit();">Xóa</a>
+</form>
+ <form asp-action="ResetPassword" method="post" style="display:inline;" id="resetForm-@user.Id">
+    <input type="hidden" name="id" value="@user.Id" />
+    <a href="javascript:void(0);" onclick="if(confirm('Bạn có chắc muốn reset mật khẩu tài khoản này?')) document.getElementById('resetForm-@user.Id').submit();">Reset mật khẩu</a>
+</form>
+                |
+                <form asp-action="ToggleUserStatus" method="post" style="display:inline;">
+                    <input type="hidden" name="id" value="@user.Id" />
+                    <button type="submit">
+                        @(user.IsActive ? "Khóa" : "Mở")
+                    </button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+<a asp-action="ExportExcel" style="margin-left:16px;">Xuất Excel</a>
+
+<div style="margin-top:16px;">
+    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+        if (i == ViewBag.CurrentPage)
+        {
+            <span style="font-weight:bold;">@i</span>
+        }
+        else
+        {
+            <a asp-action="ListUsers" asp-route-page="@i" asp-route-query="@ViewBag.Query" asp-route-status="@ViewBag.Status">@i</a>
+        }
+        <span> </span>
+    }
+</div>

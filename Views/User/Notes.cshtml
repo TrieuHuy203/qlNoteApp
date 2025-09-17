@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Ghi chú của bạn";
+    Layout = null;
+}
+
+@model IEnumerable<qlNoteApp.Models.Note>
+
+<div style="max-width:800px;margin:40px auto;padding:24px;border:1px solid #ddd;border-radius:12px;background:#fff;">
+    <h2 style="text-align:center;margin-bottom:18px;">Ghi chú của bạn</h2>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;">
+        <form method="get" asp-action="SearchNotes" style="flex:1;min-width:220px;">
+            <input type="text" name="search" placeholder="Tìm kiếm ghi chú..." style="width:70%;padding:7px;" />
+            <button type="submit" style="padding:7px 16px;">Tìm kiếm</button>
+        </form>
+        <div style="flex:1;text-align:right;min-width:180px;">
+            <a asp-action="CreateNote" style="padding:7px 16px;border-radius:5px;text-decoration:none;border:1px solid #bbb;">+ Tạo ghi chú mới</a>
+        </div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr>
+                <th style="padding:8px;border-bottom:1px solid #ddd;">Tiêu đề</th>
+                <th style="padding:8px;border-bottom:1px solid #ddd;">Nội dung</th>
+                <th style="padding:8px;border-bottom:1px solid #ddd;">Ngày tạo</th>
+                <th style="padding:8px;border-bottom:1px solid #ddd;">Ngày cập nhật</th>
+                <th style="padding:8px;border-bottom:1px solid #ddd;" colspan="2">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="6" style="text-align:center;padding:16px;">Bạn chưa có ghi chú nào. Hãy tạo ghi chú mới!</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var note in Model)
+            {
+                <tr>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">@note.Title</td>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">@note.Content</td>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">@note.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">@note.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">
+                        <a asp-action="EditNote" asp-route-id="@note.Id" style="text-decoration:none;">Sửa</a>
+                    </td>   
+                    <td style="padding:8px;border-bottom:1px solid #eee;">
+                        <a asp-action="DeleteNote" asp-route-id="@note.Id" style="text-decoration:none;">Xóa</a>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+    <div style="margin-top:24px;font-size:15px;color:#888;">
+        <ul>
+            <li>Bạn có thể tìm kiếm ghi chú theo tiêu đề hoặc nội dung.</li>
+            <li>Nhấn "Sửa" để chỉnh sửa ghi chú, "Xóa" để xóa ghi chú khỏi danh sách.</li>
+            <li>Ngày tạo và ngày cập nhật giúp bạn theo dõi lịch sử ghi chú.</li>
+            <li>Hãy thường xuyên cập nhật ghi chú để quản lý thông tin cá nhân hiệu quả hơn.</li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+@model IEnumerable<qlNoteApp.Models.Note>
+
+<h2>Kết quả tìm kiếm ghi chú</h2>
+<table border="1">
+    <tr>
+        <th>Tiêu đề</th>
+        <th>Nội dung</th>
+        <th>Ngày tạo</th>
+        <th>Ngày cập nhật</th>
+    </tr>
+    @foreach (var note in Model)
+    {
+        <tr>
+            <td>@note.Title</td>
+            <td>@note.Content</td>
+            <td>@note.CreatedAt</td>
+            <td>@note.UpdatedAt</td>
+        </tr>
+    }
+</table>
+<a href="/User/Notes">Quay lại danh sách ghi chú</a>

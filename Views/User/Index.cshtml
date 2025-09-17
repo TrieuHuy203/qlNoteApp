@@ -1,0 +1,83 @@
+@{
+    ViewBag.Title = "Trang người dùng";
+    Layout = null;
+}
+
+<div style="max-width:600px;margin:40px auto;padding:0 0 32px 0;border:1px solid #ddd;border-radius:16px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);">
+    <!-- Thanh nav -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 32px;border-radius:16px 16px 0 0;border-bottom:1px solid #eee;">
+        <div style="display:flex;align-items:center;">
+            <!-- Avatar hoặc icon -->
+            <span style="display:inline-block;width:48px;height:48px;background:#f5f5f5;border-radius:50%;margin-right:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                @if (ViewBag.AvatarUrl != null)
+                {
+                    <img src="@ViewBag.AvatarUrl" alt="Avatar" style="width:44px;height:44px;border-radius:50%;" />
+                }
+                else
+                {
+                    <svg width="32" height="32" fill="#bbb" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4.418 0-8 1.79-8 4v2h16v-2c0-2.21-3.582-4-8-4z"/></svg>
+                }
+            </span>
+            <div>
+                <span style="font-size:20px;font-weight:bold;">@ViewBag.Username</span><br />
+                <span style="font-size:14px;">Thành viên QLNoteApp</span>
+            </div>
+        </div>
+        <div>
+            <span id="menuIcon" style="cursor:pointer;">
+                <svg width="36" height="36" fill="#888" viewBox="0 0 24 24">
+                    <rect y="6" width="24" height="2"/><rect y="12" width="24" height="2"/><rect y="18" width="24" height="2"/>
+                </svg>
+            </span>
+        </div>
+    </div>
+    <!-- Menu ẩn -->
+    <div id="userMenu" style="display:none;flex-direction:column;align-items:flex-end;padding:20px 32px;border-bottom:1px solid #eee;">
+        <a href="/Account/ChangePassword" style="margin-bottom:12px;text-decoration:none;font-size:16px;font-weight:500;">🔒 Đổi mật khẩu</a>
+        <a href="/User/EditProfile" style="margin-bottom:12px;text-decoration:none;font-size:16px;font-weight:500;">👤 Thông tin cá nhân</a>
+        <a href="/Account/Logout" style="text-decoration:none;font-size:16px;font-weight:500;">🚪 Đăng xuất</a>
+    </div>
+    <!-- Nội dung cá nhân -->
+    <div style="padding:32px 32px 0 32px;">
+        <h2 style="text-align:center;margin-bottom:12px;">Trang cá nhân QLNoteApp</h2>
+        <p style="text-align:center;margin-bottom:22px;font-size:16px;">
+            Quản lý thông tin tài khoản, đổi mật khẩu và ghi chú cá nhân một cách dễ dàng.<br />
+            Hãy cập nhật thông tin để bảo mật và sử dụng đầy đủ chức năng!
+        </p>
+        <div style="margin-bottom:22px;">
+            <h3>Thông tin tài khoản</h3>
+            <ul style="list-style:none;padding:0;">
+                <li><strong>Tên đăng nhập:</strong> @ViewBag.Username</li>
+                <li><strong>Email:</strong> @ViewBag.Email</li>
+                <li><strong>Ngày tham gia:</strong> @ViewBag.JoinDate</li>
+                <li><strong>Số ghi chú đã tạo:</strong> @ViewBag.NoteCount</li>
+            </ul>
+        </div>
+        <div style="text-align:center;margin-bottom:22px;">
+            <a href="/User/Notes" style="padding:12px 28px;border-radius:6px;text-decoration:none;font-size:17px;font-weight:500;border:1px solid #bbb;">📒 Quản lý ghi chú của tôi</a>
+        </div>
+        <hr style="margin:24px 0;" />
+        <div style="text-align:center;">
+            <small>
+                Mọi ghi chú của bạn đều được bảo mật tuyệt đối.<br />
+                Nếu cần hỗ trợ, hãy liên hệ: support@qlnoteapp.com
+            </small>
+        </div>
+        <div style="margin-top:24px;">
+            <h3>Hướng dẫn sử dụng</h3>
+            <ol>
+                <li>Chọn menu 3 gạch để đổi mật khẩu, chỉnh sửa thông tin cá nhân hoặc đăng xuất.</li>
+                <li>Nhấn "Quản lý ghi chú của tôi" để xem, thêm, sửa, xóa ghi chú cá nhân.</li>
+                <li>Cập nhật thông tin cá nhân để bảo mật và sử dụng đầy đủ chức năng.</li>
+                <li>Liên hệ hỗ trợ nếu gặp vấn đề hoặc cần tư vấn.</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('menuIcon').onclick = function() {
+        var menu = document.getElementById('userMenu');
+        menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'flex' : 'none';
+    };
+</script>

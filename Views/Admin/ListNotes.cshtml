@@ -1,0 +1,31 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Danh sách ghi chú";
+}
+
+@model List<qlNoteApp.Models.Note>
+
+<h2>Danh sách ghi chú</h2>
+<table style="width:100%;border-spacing:0;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th>Ngày tạo</th>
+            <th>Người tạo</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var note in Model)
+    {
+        <tr>
+            <td>@note.Id</td>
+            <td>@note.Title</td>
+            <td>@note.Content</td>
+            <td>@note.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@note.User?.Username</td>
+        </tr>
+    }
+    </tbody>
+</table>
